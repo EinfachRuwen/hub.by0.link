@@ -1,67 +1,226 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact me via Session ID</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .container {
-            text-align: center;
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        .session-id {
-            font-size: 1.2em;
-            margin: 10px 0;
-            padding: 10px;
-            background-color: #e9ecef;
-            border-radius: 5px;
-            word-break: break-all;
-        }
-        button {
-            padding: 10px 20px;
-            font-size: 1em;
-            color: #fff;
-            background-color: #007bff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #0056b3;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0d10" />
+<meta name="description" content="Kontaktiere mich über meine Session ID." />
+<title>Kontakt via Session ID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0d10;
+    --surface: #14181d;
+    --surface-2: #1b2027;
+    --border: #262c34;
+    --text: #eef1f5;
+    --muted: #8b94a1;
+    --brand: #00e37a;
+    --brand-dim: #0b6b45;
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(0, 227, 122, 0.12), transparent 60%),
+      var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    line-height: 1.55;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 32px 32px;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 227, 122, 0.6), transparent);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--brand);
+    background: rgba(0, 227, 122, 0.08);
+    border: 1px solid rgba(0, 227, 122, 0.25);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 0 rgba(0, 227, 122, 0.6);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 227, 122, 0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(0, 227, 122, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 227, 122, 0); }
+  }
+
+  h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 20px 0 6px;
+  }
+
+  .subtitle {
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .id-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.9rem;
+    color: var(--text);
+    word-break: break-all;
+    line-height: 1.6;
+    transition: border-color 0.25s ease;
+  }
+
+  .id-box.flash { border-color: var(--brand); }
+
+  button {
+    margin-top: 20px;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #04170e;
+    background: var(--brand);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.2s ease, background 0.2s ease;
+  }
+
+  button:hover { filter: brightness(1.08); }
+  button:active { transform: translateY(1px); }
+  button.copied { background: var(--brand-dim); color: var(--brand); }
+
+  button svg { width: 18px; height: 18px; }
+
+  .foot {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>Session</h1>
-        <p>Copy my session ID to get in touch:</p>
-        <div class="session-id" id="sessionId">05a067ed7aa8f40278681c4b24db6cdfca48eb19d0bfe2e96b5217e49f51d81a36</div>
-        <button onclick="copySessionId()">Copy</button>
-    </div>
+  <main class="card">
+    <span class="badge"><span class="dot"></span>Session · Verschlüsselt</span>
+    <h1>Schreib mir auf Session</h1>
+    <p class="subtitle">Kopiere meine Session ID und füge sie in der Session-App unter „Neue Unterhaltung“ ein.</p>
 
-    <script>
-        function copySessionId() {
-            const sessionId = document.getElementById("sessionId").textContent;
-            navigator.clipboard.writeText(sessionId).then(() => {
-                alert("Session ID copied!");
-            }).catch(err => {
-                alert("Failed to copy the session ID.");
-                console.error(err);
-            });
-        }
-    </script>
+    <div class="label">Meine Session ID</div>
+    <div class="id-box" id="sessionId">05a067ed7aa8f40278681c4b24db6cdfca48eb19d0bfe2e96b5217e49f51d81a36</div>
+
+    <button id="copyBtn" type="button" onclick="copySessionId()">
+      <svg id="btnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span id="btnText">Session ID kopieren</span>
+    </button>
+
+    <p class="foot">Sicher &amp; privat — kein Konto, keine Telefonnummer nötig.</p>
+  </main>
+
+  <script>
+    var resetTimer;
+    function copySessionId() {
+      var idEl = document.getElementById("sessionId");
+      var btn = document.getElementById("copyBtn");
+      var text = document.getElementById("btnText");
+      var icon = document.getElementById("btnIcon");
+      var value = idEl.textContent.trim();
+
+      function onSuccess() {
+        idEl.classList.add("flash");
+        btn.classList.add("copied");
+        text.textContent = "Kopiert!";
+        icon.innerHTML = '<path d="M20 6 9 17l-5-5"></path>';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          idEl.classList.remove("flash");
+          btn.classList.remove("copied");
+          text.textContent = "Session ID kopieren";
+          icon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+        }, 2000);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(onSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = value;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); onSuccess(); }
+        catch (e) { text.textContent = "Kopieren fehlgeschlagen"; }
+        document.body.removeChild(ta);
+      }
+    }
+  </script>
 </body>
 </html>
